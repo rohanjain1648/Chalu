@@ -67,9 +67,8 @@ describe('safety', () => {
       const r = make(seed);
       r.run(5);
       // Two other cases, one of them waiting for its turn to talk to the partner.
-      const first = r.world.busyDock('LXN');
-      const second = r.world.twin('LXN').dockList().find((d) => d.amps > 15 && d.id !== first && d.id !== 'Y4')!.id;
-      for (const dock of [first, second]) r.world.break('LXN', { kind: 'charger_dead', dock });
+      for (const dock of ['R5', 'B3'] as const) r.world.break('LXN', { kind: 'charger_dead', dock });
+      r.run(3);
       r.world.break('LXN', { kind: 'battery_hot', dock: 'Y4' });
       for (let i = 0; i < 40 && !at(r).some((c) => c.phase === 'danger'); i++) r.step();
       // Burning destroys the tracker, and with it the reading that raised the alarm.

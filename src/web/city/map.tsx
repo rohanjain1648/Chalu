@@ -41,6 +41,8 @@ export function CityMap({ view, onStation, onLine }: Props) {
       {view.supply.map((f) => <Cables key={f.name} supply={f} place={place} />)}
       {view.traffic.map((d) => {
         const { x, y } = px(d);
+        // A rickshaw cut in half at the edge looks like a mistake.
+        if (x < 12 || x > WIDTH - 12 || y < 12 || y > HEIGHT - 12) return null;
         return <path key={d.id} className="on-the-road" data-promised={d.promised} style={{ transform: `translate(${x}px, ${y}px)` }} d={RICKSHAW} />;
       })}
       {view.supply.map((f) => <Source key={f.name} supply={f} onClick={onLine} />)}

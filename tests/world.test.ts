@@ -72,3 +72,23 @@ describe('technicians', () => {
     expect(visits(w, 5 * 60)).toEqual(['LXN']);
   });
 });
+
+describe('the person who takes over', () => {
+  it('looks again later when a technician is still there but the station does not work', () => {
+    const w = new World({ seed: 3, start: 10 * 3600 });
+    const run = (minutes: number, until = () => false) => {
+      for (let i = 0; i < minutes * 2 && !until(); i++) w.tick(30);
+    };
+    const works = () => w.faultsAt(w.twin('LXN')).length === 0;
+    const human: Effect = { kind: 'call_human', stationId: 'LXN', caseId: 'x', why: 'stuck' };
+    w.break('LXN', { kind: 'wiring_fault', where: 'main' });
+    w.handle(human);
+    run(300, works);
+    expect(works()).toBe(true);
+    // The same again, while the technician is still packing up.
+    w.break('LXN', { kind: 'wiring_fault', where: 'main' });
+    w.handle(human);
+    run(300, works);
+    expect(works()).toBe(true);
+  });
+});

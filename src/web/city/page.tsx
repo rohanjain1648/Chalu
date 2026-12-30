@@ -57,7 +57,7 @@ export default function City({ view, send }: { view: SessionView; send: Send }) 
         )}
         <p className="fine-print">
           The neighbourhoods are real. The stations, people and numbers are invented, and everything runs in a simulation.
-          Small arrows are drivers on their way. Green ones have two batteries kept for them.
+          The small rickshaws are drivers on their way. Green ones have two batteries kept for them.
         </p>
       </div>
       {open && line && (

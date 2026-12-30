@@ -376,8 +376,13 @@ export class World implements Directory {
 
   /** Someone from operations gets on the phone, pays the meter if that is all it is, or sends help. */
   private takeOver(stationId: string): void {
-    if (this.twin(stationId).meterCut) this.perform(stationId, 'recharge_meter', {});
-    else if (!this.technicianList.some((t) => !t.lost && t.job?.stationId === stationId)) this.send(this.nearest(stationId).id, stationId, 'now');
+    const s = this.twin(stationId);
+    if (s.meterCut) this.perform(stationId, 'recharge_meter', {});
+    else if (!this.technicianList.some((t) => !t.lost && t.job?.stationId === stationId)) return this.send(this.nearest(stationId).id, stationId, 'now');
+    // Somebody is on it. Look again later.
+    this.after(30, () => {
+      if (s.meterCut || this.faultsAt(s).length) this.takeOver(stationId);
+    });
   }
 
   private send(technicianId: string, stationId: string, when: 'now' | 'planned'): void {

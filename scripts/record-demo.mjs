@@ -89,7 +89,7 @@ const SCENES = {
     await f.say(first);
     await f.roll(4.6);
     await f.say(second);
-    await f.look('svg[role="img"]', 1.5);
+    await f.look('.curve', 1.5);
     await f.roll(4.4);
   },
 

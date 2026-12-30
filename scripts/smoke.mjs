@@ -24,7 +24,7 @@ function read() {
     log: text('.log'),
     incidents: all('.incident').map((e) => e.innerText),
     names: all('[aria-label]').map((e) => e.getAttribute('aria-label')),
-    charts: all('main svg[role=img]').length,
+    charts: all('main [role=slider] svg').length,
   };
 }
 

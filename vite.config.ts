@@ -22,5 +22,6 @@ export default defineConfig({
   },
   build: { outDir: 'dist', target: 'es2022' },
   // Some tests live through a whole simulated day, which can take a while on a busy machine.
-  test: { include: ['tests/**/*.test.ts'], environment: 'node', testTimeout: 60_000, hookTimeout: 60_000 },
+  // More workers than this run a laptop out of memory.
+  test: { include: ['tests/**/*.test.ts'], environment: 'node', maxWorkers: 4, testTimeout: 60_000, hookTimeout: 60_000 },
 });

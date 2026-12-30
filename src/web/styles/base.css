@@ -129,6 +129,7 @@ p { text-wrap: pretty; }
   .station .track { height: 46px; }
   .caption p { font-size: 1.125rem; }
   .app:has(.caption) .truth { display: none; }
+  .app:has(.caption) .log { min-height: 5.4rem; flex-basis: 5.4rem; }
   .beliefs li:nth-child(n + 4), .clues li:nth-child(n + 3), .options li:nth-child(n + 4) { display: none !important; }
 }
 /* A big screen in a room, read from a distance. */

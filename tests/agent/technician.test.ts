@@ -113,20 +113,26 @@ describe('with a technician on site', () => {
   });
 
   it('does not credit a row with the repair of the whole station', () => {
-    const r = make(4);
-    r.run(5);
-    r.world.break('LXN', { kind: 'phase_loss', row: 'B' });
-    for (let i = 0; i < 100 && at(r)[0]?.plan?.id !== 'wait_power'; i++) r.step();
-    const [row] = at(r);
-    row!.plan!.until = r.world.t - 1;
-    for (let i = 0; i < 100 && !row!.visit; i++) r.step();
-    expect(row!.visit).not.toBeNull();
-    r.world.break('LXN', { kind: 'unlisted' });
-    r.run(3);
-    r.world.twin('LXN').phaseBack('B'); // by itself, while nobody can see it
-    settle(r, 6 * 60);
-    expect(at(r)[1]!.closed?.cause).toBe('other');
-    expect(row!.closed?.cause).toBe('phase_loss');
+    let seen = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      const r = make(seed);
+      r.run(5);
+      r.world.break('LXN', { kind: 'phase_loss', row: 'B' });
+      for (let i = 0; i < 100 && !at(r)[0]?.visit; i++) r.step();
+      const [row] = at(r);
+      if (!row?.visit) continue;
+      r.world.break('LXN', { kind: 'unlisted' });
+      r.run(3);
+      r.world.twin('LXN').phaseBack('B'); // by itself, while nobody can see it
+      settle(r, 6 * 60);
+      // Sometimes the technician was due anyway, or the row's own case grew to the size of the station.
+      const [, station] = at(r);
+      if (!station || !of(row, 'technician_done').length) continue;
+      seen++;
+      expect(station.closed?.cause, `seed ${seed}`).toBe('other');
+      expect(row.closed?.cause, `seed ${seed}`).toBe('phase_loss');
+    }
+    expect(seen).toBeGreaterThan(3);
   });
 
   it('settles a fault that is in no catalogue', () => {
