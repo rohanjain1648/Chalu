@@ -63,6 +63,10 @@ until the end, the technician's trip, the partner's time, and the cost of being 
 method is decision-theoretic troubleshooting (Heckerman, Breese and Rommelse, 1995). The
 options it turned down are kept in the record with their prices.
 
+**A second look.** People misread things. If one answer alone stands in the way of a repair, for
+example "the switch is up", the agent may ask for the same look again, once. The new answer
+replaces the old one. Before this, a single wrong answer could cost a row of chargers hours.
+
 **The guard.** Plain rules between every decision and the partner. See [SAFETY.md](SAFETY.md).
 
 **Reading the outcome.** Whether a repair worked is read from the batteries. If a battery

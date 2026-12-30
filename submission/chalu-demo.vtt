@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:03.033
+Chalu gets a battery-swap station running again, and proves it.
+
+00:00:03.833 --> 00:00:12.900
+Laxmi Nagar at lunchtime. Few charged batteries are left and drivers keep coming. Every battery reports its own current. That is all Chalu can see.
+
+00:00:12.900 --> 00:00:22.500
+The main switch drops. Imran has not noticed yet, and nobody has called.
+
+00:00:22.500 --> 00:00:31.100
+Chalu has noticed. Every charger stopped at once, and the neighbours on the same supply line still have power. So the fault is inside this station.
+
+00:00:31.100 --> 00:00:38.900
+3 drivers would have arrived to find nothing. They are already on their way to other stations, where batteries are held for them.
+
+00:00:38.900 --> 00:00:48.300
+Imran was asked about smoke, water, heat and smell first. Then only what can change the decision. Every option has a price in rupees, and the cheapest goes first.
+
+00:00:48.300 --> 00:01:00.700
+The switch was seen down, so one careful reset is allowed. If it drops again, nobody may push it up a second time. That is a fixed rule.
+
+00:01:00.700 --> 00:01:20.700
+The current is back, but the sign still says closed. First the chargers have to carry real load for ten minutes. One of them has not survived the jolt.
+
+00:01:20.700 --> 00:01:28.400
+चालू. Running again, proven by the batteries and not by anybody’s word. The charger that did not come back, B5, has a case of its own.
+
+00:01:28.400 --> 00:01:47.500
+Is it the charger, its plug or the battery on it? Exchanging two batteries settles that, and the answer is read from the current.
+
+00:01:47.500 --> 00:01:56.400
+It needs replacing, but one charger does not stop a station. A special trip would cost more than it saves, so Gurmeet brings a spare on the next planned round.
+
+00:01:56.400 --> 00:02:02.900
+Now you. Click any charger or switch to break it. Answer as the partner, or say it is fixed when it is not.
+
+00:02:03.733 --> 00:02:09.533
+The same agent looks after fifteen stations. Here is a bad evening, with power cuts and broken chargers all over the city.
+
+00:02:09.533 --> 00:02:19.133
+A power cut is one incident, however many stations go dark. Drivers are sent to where charged batteries are waiting for them.
+
+00:02:19.133 --> 00:02:23.733
+Measured on 24 simulated bad days: half of all closed stations were back within 23 minutes, against 79 with our model of a ticket desk.
+
+00:02:23.733 --> 00:02:28.133
+None of its 1,075 cases was closed while something was still broken. No safety rule was broken.
+
+00:02:28.133 --> 00:02:33.100
+Everything here is simulated. The neighbourhoods are real; the stations, people and numbers are invented.
