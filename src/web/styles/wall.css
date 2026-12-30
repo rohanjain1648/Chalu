@@ -1,0 +1,214 @@
+/* ── The charging wall ───────────────────────────────────────────────────── */
+
+/* The inline padding leaves room for the edge of the cabinet, which would be cut off otherwise. */
+.wall { display: flex; flex-direction: column; gap: 0.6rem; padding-inline: 2px; }
+.wall-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.7rem; }
+.wall-top h1 { font-size: 1.5rem; }
+.wall-top h1 select { padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; field-sizing: content; }
+.wall-top > p { color: var(--ink-2); }
+.stock { display: flex; gap: 0.9rem; margin-inline-start: auto; }
+.stock div { display: flex; align-items: baseline; gap: 0.35rem; }
+.stock dt { order: 2; color: var(--ink-2); font-stretch: 85%; }
+.stock dd { font-size: 1.25rem; font-weight: 600; }
+
+.cabinet {
+  position: relative;
+  flex: none;
+  container-type: inline-size;
+  background: var(--enamel);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line), 0 2px 0 1px #8d9995;
+}
+/* The numbers 124 and 104 are ROW_TOP and ROW_HEIGHT in wall.tsx. */
+.wiring { position: relative; padding: 124px 12px 0 0; }
+.wires { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
+.wires path { fill: none; stroke: var(--dead); stroke-width: 3; stroke-linejoin: round; transition: stroke 0.2s; }
+.wires path[data-live='true'][data-row='R'] { stroke: var(--R); }
+.wires path[data-live='true'][data-row='Y'] { stroke: var(--Y); }
+.wires path[data-live='true'][data-row='B'] { stroke: var(--B); }
+
+.part { position: absolute; display: grid; justify-items: center; border-radius: 4px; }
+.part-name { font-size: 0.875rem; line-height: 1.1; font-stretch: 85%; white-space: nowrap; color: var(--ink-2); }
+.pole { left: 6px; top: 6px; width: 44px; gap: 3px; }
+.pole-drawing { width: 40px; height: 66px; }
+.pole[data-off='true'] { color: #7c8985; }
+.meter { left: 96px; top: 18px; gap: 6px; }
+.meter-screen {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 44px;
+  padding-top: 2px;
+  border: 4px solid var(--ink-2);
+  border-radius: 4px;
+  background: #dfe6d2;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-stretch: 75%;
+}
+.meter-screen[data-state='blank'] { background: #7f8b88; }
+.meter-screen[data-state='cut'] { background: #f0dcb0; }
+
+.lever { position: relative; display: block; width: 30px; height: 48px; background: var(--ink); border-radius: 3px; }
+.lever-knob { position: absolute; left: 7px; right: 7px; height: 20px; top: 5px; background: var(--enamel); border-radius: 2px; transition: top 0.12s ease-in; }
+.lever[data-up='false'] .lever-knob { top: 23px; background: #aeb8b4; }
+.main { left: 196px; top: 8px; grid-auto-flow: column; align-items: center; gap: 6px; }
+.main .lever { width: 36px; height: 60px; }
+.main .lever-knob { height: 26px; }
+.main .lever[data-up='false'] .lever-knob { top: 29px; }
+
+.part:hover .lever, .part:hover .meter-screen, .part:hover .pole-drawing, .dock:hover .charger { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+.shelf { position: relative; height: 104px; border-top: 1px solid #dde1dc; }
+.shelf .breaker { left: 42px; top: 5px; gap: 5px; }
+.row-name { font-size: 1.125rem; font-weight: 600; color: var(--ink); }
+.docks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 6px; margin-left: 104px; }
+/* The wire that feeds the row runs behind its chargers. */
+.docks::before { content: ''; position: absolute; left: 104px; right: 30px; top: 16.5px; height: 3px; background: var(--dead); }
+
+.shelf[data-row='R'] { --phase: var(--R); }
+.shelf[data-row='Y'] { --phase: var(--Y); }
+.shelf[data-row='B'] { --phase: var(--B); }
+.shelf[data-live='true'] .docks::before { background: var(--phase); }
+
+.dock { position: relative; display: grid; grid-template-rows: 28px 7px 40px auto; justify-items: center; padding: 5px 0 3px; border-radius: 4px; }
+.charger {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 62px;
+  padding-top: 2px;
+  background: #e3e8e2;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-stretch: 85%;
+}
+.lamp { width: 8px; height: 8px; margin-top: -2px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(27 37 40 / 0.35); }
+.lamp[data-lamp='green'] { background: #21a35f; }
+.lamp[data-lamp='yellow'] { background: #f3c21b; }
+.lamp[data-lamp='red'] { background: #e2281f; }
+.lamp[data-lamp='off'] { background: #8d9995; }
+
+.cable { width: 3px; height: 100%; background: var(--dead); }
+.cable[data-live='true'] { background: var(--phase); }
+
+.battery {
+  position: relative;
+  width: 68%;
+  max-width: 42px;
+  height: 40px;
+  overflow: hidden;
+  background: var(--enamel);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--ink-2);
+}
+.charge { position: absolute; inset: auto 2px 2px; max-height: calc(100% - 4px); background: var(--dead); border-radius: 2px; transition: height 0.5s linear; }
+.dock[data-look='charging'] .charge {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.32) 50%, transparent 0) 0 0 / 100% 12px,
+    var(--phase);
+  animation: flow 0.9s linear infinite;
+}
+@keyframes flow { to { background-position: 0 -12px, 0 0; } }
+.dock[data-look='ready'] .charge { background: var(--ink); }
+.ready-tick { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; color: var(--enamel); }
+.dock[data-look='empty'] .battery { box-shadow: inset 0 0 0 1.500px var(--dead); }
+.dock[data-look='empty'] .charge { display: none; }
+.dock[data-look='silent'] .battery { box-shadow: none; outline: 2px dashed var(--ink-2); outline-offset: -2px; }
+.dock[data-look='silent'] .charge { opacity: 0.45; }
+
+.dock-words { margin-top: 3px; font-size: 0.8125rem; line-height: 1.1; font-stretch: 80%; white-space: nowrap; color: var(--ink-2); }
+.dock[data-look='dead'] .dock-words, .dock[data-look='silent'] .dock-words { color: var(--ink); font-weight: 700; }
+/* The charger the agent is looking into. */
+.dock[data-suspect='true'] { background: var(--panel); box-shadow: 0 0 0 2px var(--ink); }
+
+.proof { position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; background: #d5dbd6; border-radius: 2px; overflow: hidden; }
+.proof span { display: block; height: 100%; background: var(--ink); transition: width 0.4s linear; }
+.proof[data-state='failed'] { background: var(--stop); }
+
+/* ── The sign over the shop ──────────────────────────────────────────────── */
+
+.sign { position: absolute; top: 0; right: 14px; left: 292px; height: 112px; display: grid; justify-items: center; align-items: start; pointer-events: none; }
+.sign-board {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 190px;
+  height: 84px;
+  margin-top: 18px;
+  padding: 0 1.4rem;
+  border-radius: 5px;
+  color: var(--enamel);
+  transform-origin: 50% -18px;
+  animation: swing 1.7s ease-out;
+}
+/* Two strings. */
+.sign-board::before, .sign-board::after { content: ''; position: absolute; top: -18px; width: 2px; height: 20px; background: var(--ink-2); }
+.sign-board::before { left: 26px; }
+.sign-board::after { right: 26px; }
+.sign-word { font: 400 2.75rem/1 var(--sign-face); padding-top: 0.12em; }
+.sign-small { font-size: 0.9375rem; line-height: 1; padding-bottom: 0.2rem; }
+.sign-board[data-state='running'] { background: var(--go); color: var(--go-letters); }
+.sign-board[data-state='partly'] { background: linear-gradient(104deg, var(--go) 49.500%, var(--ink-2) 50%); }
+.sign-board[data-state='closed'] { background: var(--ink-2); }
+.sign-board[data-state='danger'] { background: var(--stop); }
+.sign-board[data-state='unknown'] { background: var(--panel); color: var(--ink); }
+@keyframes swing {
+  0% { transform: rotate(-13deg); }
+  25% { transform: rotate(8deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(2deg); }
+}
+
+/* On a phone the sign hangs above the wiring, and only the letters of a charger fit. */
+@container (max-width: 500px) {
+  .sign { position: relative; inset: auto; }
+  .docks { gap: 0 4px; }
+  .charger { font-size: 0.875rem; }
+  .lamp { position: absolute; top: 2px; right: 1px; margin: 0; }
+  .battery { width: 76%; }
+  .dock-words { font-stretch: 75%; font-size: 0.75rem; }
+}
+
+/* ── Who is coming ───────────────────────────────────────────────────────── */
+
+.runway { display: grid; gap: 0.25rem; }
+.track { position: relative; height: 58px; margin-right: 12px; border-bottom: 3px solid var(--ink-2); }
+.track-tick { position: absolute; bottom: 1px; padding-left: 4px; border-left: 1px solid var(--ink-2); font-size: 0.8125rem; line-height: 1; font-stretch: 85%; color: var(--ink-2); white-space: nowrap; }
+.track-tick[data-last='true'] { transform: translateX(-100%); padding: 0 4px 0 0; border-left: 0; border-right: 1px solid var(--ink-2); }
+.track-empty { position: absolute; inset: 0 0 0 auto; background: repeating-linear-gradient(-45deg, transparent 0 7px, rgb(27 37 40 / 0.1) 7px 9px); border-left: 2px solid var(--ink); }
+.track-empty span { position: absolute; left: 6px; top: 0; font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.coming { position: absolute; bottom: 14px; margin-left: -4px; transition: left 0.4s linear; }
+.coming[data-lane='1'] { bottom: 24px; }
+.coming .icon { display: block; width: 27px; height: 19px; transform: scaleX(-1); }
+.coming[data-promised='true'] { color: var(--go); }
+.runway-words { min-height: 1.35em; font-size: 0.9375rem; }
+
+.truth button { white-space: nowrap; }
+.truth { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--line); }
+
+/* ── What can be done to a part ──────────────────────────────────────────── */
+
+.popover {
+  position: fixed;
+  z-index: 10;
+  width: 17.5rem;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: 0.8rem 0.6rem 0.6rem;
+  background: var(--enamel);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--ink), 0 10px 28px rgb(27 37 40 / 0.28);
+}
+.deeds h3, .deeds-reading { padding-inline: 0.5rem; }
+.deeds-reading { margin-top: 0.15rem; font-size: 0.9375rem; line-height: 1.25; color: var(--ink-2); }
+.deeds ul { margin-top: 0.4rem; }
+.deeds li button { width: 100%; padding: 0.42rem 0.5rem 0.3rem; border-radius: 3px; line-height: 1.2; }
+.deeds li button:hover { background: var(--panel); }
+.deeds li button[data-repair='true'] { font-weight: 600; }

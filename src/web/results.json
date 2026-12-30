@@ -1,0 +1,1363 @@
+{
+ "days": 24,
+ "firstDay": 601,
+ "stations": 15,
+ "policies": [
+  {
+   "id": "desk",
+   "name": "Ticket desk",
+   "what": "Our model of support by ticket and phone. No battery data, no drivers moved.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 72.247,
+     "low": 54.912,
+     "high": 88.916
+    },
+    "row": {
+     "value": 70.103,
+     "low": 52.621,
+     "high": 89.874
+    },
+    "dock": {
+     "value": 239.136,
+     "low": 227.676,
+     "high": 269.503
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0
+    },
+    {
+     "minutes": 10,
+     "share": 0
+    },
+    {
+     "minutes": 15,
+     "share": 0.002
+    },
+    {
+     "minutes": 20,
+     "share": 0.014
+    },
+    {
+     "minutes": 30,
+     "share": 0.056
+    },
+    {
+     "minutes": 45,
+     "share": 0.141
+    },
+    {
+     "minutes": 60,
+     "share": 0.181
+    },
+    {
+     "minutes": 90,
+     "share": 0.3
+    },
+    {
+     "minutes": 120,
+     "share": 0.387
+    },
+    {
+     "minutes": 180,
+     "share": 0.542
+    },
+    {
+     "minutes": 240,
+     "share": 0.673
+    },
+    {
+     "minutes": 360,
+     "share": 0.786
+    },
+    {
+     "minutes": 480,
+     "share": 0.815
+    },
+    {
+     "minutes": 720,
+     "share": 0.827
+    },
+    {
+     "minutes": 1080,
+     "share": 0.942
+    }
+   ],
+   "noticed": 43.313,
+   "chargerHours": {
+    "value": 353.761,
+    "low": 317.308,
+    "high": 403.251
+   },
+   "turnedAway": {
+    "value": 27.708,
+    "low": 23.833,
+    "high": 31.669
+   },
+   "trips": {
+    "value": 4.208,
+    "low": 3.708,
+    "high": 4.75
+   },
+   "stops": {
+    "value": 9.083,
+    "low": 8.417,
+    "high": 9.792
+   },
+   "wasted": {
+    "value": 1.417,
+    "low": 1.042,
+    "high": 1.834
+   },
+   "questions": {
+    "value": 49.542,
+    "low": 45.457,
+    "high": 53.794
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 7141.396,
+    "low": 6545.619,
+    "high": 7779.523
+   },
+   "moved": 0,
+   "movedServed": 0,
+   "closures": 964,
+   "falseClosures": 21,
+   "falseAlarms": 0,
+   "unsafe": 1,
+   "named": {
+    "right": 0,
+    "of": 0
+   }
+  },
+  {
+   "id": "send",
+   "name": "Alarm, then a technician",
+   "what": "Sees the fault in the battery data and always sends somebody.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 47.865,
+     "low": 44.866,
+     "high": 52.433
+    },
+    "row": {
+     "value": 49.103,
+     "low": 39.45,
+     "high": 59.491
+    },
+    "dock": {
+     "value": 217.003,
+     "low": 181.196,
+     "high": 263.416
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.002
+    },
+    {
+     "minutes": 10,
+     "share": 0.004
+    },
+    {
+     "minutes": 15,
+     "share": 0.008
+    },
+    {
+     "minutes": 20,
+     "share": 0.008
+    },
+    {
+     "minutes": 30,
+     "share": 0.06
+    },
+    {
+     "minutes": 45,
+     "share": 0.185
+    },
+    {
+     "minutes": 60,
+     "share": 0.294
+    },
+    {
+     "minutes": 90,
+     "share": 0.401
+    },
+    {
+     "minutes": 120,
+     "share": 0.496
+    },
+    {
+     "minutes": 180,
+     "share": 0.627
+    },
+    {
+     "minutes": 240,
+     "share": 0.696
+    },
+    {
+     "minutes": 360,
+     "share": 0.776
+    },
+    {
+     "minutes": 480,
+     "share": 0.806
+    },
+    {
+     "minutes": 720,
+     "share": 0.823
+    },
+    {
+     "minutes": 1080,
+     "share": 0.907
+    }
+   ],
+   "noticed": 2.33,
+   "chargerHours": {
+    "value": 329.845,
+    "low": 291.551,
+    "high": 379.825
+   },
+   "turnedAway": {
+    "value": -2.25,
+    "low": -4.875,
+    "high": 0.709
+   },
+   "trips": {
+    "value": 11.5,
+    "low": 10.167,
+    "high": 13.169
+   },
+   "stops": {
+    "value": 11.667,
+    "low": 10.75,
+    "high": 12.667
+   },
+   "wasted": {
+    "value": 3.125,
+    "low": 2.25,
+    "high": 4.125
+   },
+   "questions": {
+    "value": 9.875,
+    "low": 8.417,
+    "high": 11.376
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 6138.458,
+    "low": 5563.064,
+    "high": 6759.293
+   },
+   "moved": 871,
+   "movedServed": 863,
+   "closures": 1037,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 0,
+   "named": {
+    "right": 950,
+    "of": 1037
+   }
+  },
+  {
+   "id": "list",
+   "name": "Alarm, then a checklist",
+   "what": "Sees the fault and asks every partner the same questions in the same order.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 40.654,
+     "low": 11.339,
+     "high": 69.482
+    },
+    "row": {
+     "value": 10.023,
+     "low": 8.473,
+     "high": 54.321
+    },
+    "dock": {
+     "value": 31.416,
+     "low": 28.188,
+     "high": 38.04
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0
+    },
+    {
+     "minutes": 10,
+     "share": 0.256
+    },
+    {
+     "minutes": 15,
+     "share": 0.403
+    },
+    {
+     "minutes": 20,
+     "share": 0.421
+    },
+    {
+     "minutes": 30,
+     "share": 0.488
+    },
+    {
+     "minutes": 45,
+     "share": 0.615
+    },
+    {
+     "minutes": 60,
+     "share": 0.645
+    },
+    {
+     "minutes": 90,
+     "share": 0.732
+    },
+    {
+     "minutes": 120,
+     "share": 0.841
+    },
+    {
+     "minutes": 180,
+     "share": 0.903
+    },
+    {
+     "minutes": 240,
+     "share": 0.933
+    },
+    {
+     "minutes": 360,
+     "share": 0.954
+    },
+    {
+     "minutes": 480,
+     "share": 0.958
+    },
+    {
+     "minutes": 720,
+     "share": 0.958
+    },
+    {
+     "minutes": 1080,
+     "share": 0.992
+    }
+   ],
+   "noticed": 2.33,
+   "chargerHours": {
+    "value": 156.945,
+    "low": 138.119,
+    "high": 176.326
+   },
+   "turnedAway": {
+    "value": -2.208,
+    "low": -3.918,
+    "high": -0.582
+   },
+   "trips": {
+    "value": 6.25,
+    "low": 4.832,
+    "high": 7.959
+   },
+   "stops": {
+    "value": 3.583,
+    "low": 3,
+    "high": 4.168
+   },
+   "wasted": {
+    "value": 2.542,
+    "low": 1.583,
+    "high": 3.75
+   },
+   "questions": {
+    "value": 197.083,
+    "low": 183,
+    "high": 212.423
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 4377.229,
+    "low": 3730.966,
+    "high": 5121.19
+   },
+   "moved": 748,
+   "movedServed": 748,
+   "closures": 1031,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 1,
+   "named": {
+    "right": 1008,
+    "of": 1031
+   }
+  },
+  {
+   "id": "chalu",
+   "name": "Chalu",
+   "what": "Everything switched on.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 20.718,
+     "low": 10.084,
+     "high": 28.66
+    },
+    "row": {
+     "value": 83.491,
+     "low": 8.77,
+     "high": 129.499
+    },
+    "dock": {
+     "value": 24.497,
+     "low": 20.8,
+     "high": 28.978
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.008
+    },
+    {
+     "minutes": 10,
+     "share": 0.361
+    },
+    {
+     "minutes": 15,
+     "share": 0.379
+    },
+    {
+     "minutes": 20,
+     "share": 0.435
+    },
+    {
+     "minutes": 30,
+     "share": 0.567
+    },
+    {
+     "minutes": 45,
+     "share": 0.641
+    },
+    {
+     "minutes": 60,
+     "share": 0.647
+    },
+    {
+     "minutes": 90,
+     "share": 0.728
+    },
+    {
+     "minutes": 120,
+     "share": 0.788
+    },
+    {
+     "minutes": 180,
+     "share": 0.871
+    },
+    {
+     "minutes": 240,
+     "share": 0.911
+    },
+    {
+     "minutes": 360,
+     "share": 0.946
+    },
+    {
+     "minutes": 480,
+     "share": 0.952
+    },
+    {
+     "minutes": 720,
+     "share": 0.952
+    },
+    {
+     "minutes": 1080,
+     "share": 0.988
+    }
+   ],
+   "noticed": 2.325,
+   "chargerHours": {
+    "value": 168.427,
+    "low": 143.904,
+    "high": 196.129
+   },
+   "turnedAway": {
+    "value": -3.333,
+    "low": -5.375,
+    "high": -1.667
+   },
+   "trips": {
+    "value": 1.792,
+    "low": 1.375,
+    "high": 2.167
+   },
+   "stops": {
+    "value": 4.833,
+    "low": 4.167,
+    "high": 5.583
+   },
+   "wasted": {
+    "value": 0.125,
+    "low": 0,
+    "high": 0.292
+   },
+   "questions": {
+    "value": 94.125,
+    "low": 89.415,
+    "high": 99.668
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 1847.333,
+    "low": 1532.47,
+    "high": 2135.551
+   },
+   "moved": 715,
+   "movedServed": 715,
+   "closures": 1040,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 1,
+   "named": {
+    "right": 1022,
+    "of": 1040
+   }
+  },
+  {
+   "id": "stay",
+   "name": "Chalu, drivers not moved",
+   "what": "To see what moving drivers is worth.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 21.605,
+     "low": 9.339,
+     "high": 29.164
+    },
+    "row": {
+     "value": 64.625,
+     "low": 8.621,
+     "high": 123.482
+    },
+    "dock": {
+     "value": 24.508,
+     "low": 20.971,
+     "high": 28.579
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.01
+    },
+    {
+     "minutes": 10,
+     "share": 0.365
+    },
+    {
+     "minutes": 15,
+     "share": 0.385
+    },
+    {
+     "minutes": 20,
+     "share": 0.442
+    },
+    {
+     "minutes": 30,
+     "share": 0.577
+    },
+    {
+     "minutes": 45,
+     "share": 0.643
+    },
+    {
+     "minutes": 60,
+     "share": 0.649
+    },
+    {
+     "minutes": 90,
+     "share": 0.73
+    },
+    {
+     "minutes": 120,
+     "share": 0.788
+    },
+    {
+     "minutes": 180,
+     "share": 0.869
+    },
+    {
+     "minutes": 240,
+     "share": 0.909
+    },
+    {
+     "minutes": 360,
+     "share": 0.944
+    },
+    {
+     "minutes": 480,
+     "share": 0.95
+    },
+    {
+     "minutes": 720,
+     "share": 0.95
+    },
+    {
+     "minutes": 1080,
+     "share": 0.988
+    }
+   ],
+   "noticed": 2.325,
+   "chargerHours": {
+    "value": 169.322,
+    "low": 145.493,
+    "high": 193.088
+   },
+   "turnedAway": {
+    "value": 16.5,
+    "low": 12.581,
+    "high": 20.583
+   },
+   "trips": {
+    "value": 1.792,
+    "low": 1.417,
+    "high": 2.167
+   },
+   "stops": {
+    "value": 4.833,
+    "low": 4.167,
+    "high": 5.583
+   },
+   "wasted": {
+    "value": 0.125,
+    "low": 0,
+    "high": 0.292
+   },
+   "questions": {
+    "value": 93.833,
+    "low": 89.285,
+    "high": 99.171
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 4452.875,
+    "low": 3875.982,
+    "high": 5005.604
+   },
+   "moved": 0,
+   "movedServed": 0,
+   "closures": 1039,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 1,
+   "named": {
+    "right": 1019,
+    "of": 1039
+   }
+  },
+  {
+   "id": "trust",
+   "name": "Chalu, no load test",
+   "what": "Closes a case as soon as the current is back or somebody says it is done.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 20.172,
+     "low": 9.377,
+     "high": 27.607
+    },
+    "row": {
+     "value": 9.491,
+     "low": 8.616,
+     "high": 115.576
+    },
+    "dock": {
+     "value": 21.404,
+     "low": 20.363,
+     "high": 27.053
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.006
+    },
+    {
+     "minutes": 10,
+     "share": 0.385
+    },
+    {
+     "minutes": 15,
+     "share": 0.405
+    },
+    {
+     "minutes": 20,
+     "share": 0.458
+    },
+    {
+     "minutes": 30,
+     "share": 0.601
+    },
+    {
+     "minutes": 45,
+     "share": 0.659
+    },
+    {
+     "minutes": 60,
+     "share": 0.667
+    },
+    {
+     "minutes": 90,
+     "share": 0.728
+    },
+    {
+     "minutes": 120,
+     "share": 0.782
+    },
+    {
+     "minutes": 180,
+     "share": 0.861
+    },
+    {
+     "minutes": 240,
+     "share": 0.899
+    },
+    {
+     "minutes": 360,
+     "share": 0.937
+    },
+    {
+     "minutes": 480,
+     "share": 0.944
+    },
+    {
+     "minutes": 720,
+     "share": 0.946
+    },
+    {
+     "minutes": 1080,
+     "share": 0.982
+    }
+   ],
+   "noticed": 2.328,
+   "chargerHours": {
+    "value": 170.489,
+    "low": 146.261,
+    "high": 197.071
+   },
+   "turnedAway": {
+    "value": -2.625,
+    "low": -4.042,
+    "high": -1.208
+   },
+   "trips": {
+    "value": 2,
+    "low": 1.542,
+    "high": 2.458
+   },
+   "stops": {
+    "value": 7.542,
+    "low": 6.583,
+    "high": 8.668
+   },
+   "wasted": {
+    "value": 2.333,
+    "low": 1.625,
+    "high": 3.125
+   },
+   "questions": {
+    "value": 93.375,
+    "low": 88.75,
+    "high": 98.625
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 2426.563,
+    "low": 2153.051,
+    "high": 2754.838
+   },
+   "moved": 705,
+   "movedServed": 705,
+   "closures": 1091,
+   "falseClosures": 36,
+   "falseAlarms": 0,
+   "unsafe": 1,
+   "named": {
+    "right": 1051,
+    "of": 1087
+   }
+  }
+ ],
+ "whatIf": [
+  {
+   "id": "careless",
+   "name": "One answer in five is wrong",
+   "what": "Partners mix things up more than three times as often.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 27.108,
+     "low": 19.762,
+     "high": 38.959
+    },
+    "row": {
+     "value": 82.488,
+     "low": 8.991,
+     "high": 126.331
+    },
+    "dock": {
+     "value": 23.171,
+     "low": 20.37,
+     "high": 28.791
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.008
+    },
+    {
+     "minutes": 10,
+     "share": 0.345
+    },
+    {
+     "minutes": 15,
+     "share": 0.369
+    },
+    {
+     "minutes": 20,
+     "share": 0.427
+    },
+    {
+     "minutes": 30,
+     "share": 0.562
+    },
+    {
+     "minutes": 45,
+     "share": 0.629
+    },
+    {
+     "minutes": 60,
+     "share": 0.637
+    },
+    {
+     "minutes": 90,
+     "share": 0.714
+    },
+    {
+     "minutes": 120,
+     "share": 0.78
+    },
+    {
+     "minutes": 180,
+     "share": 0.873
+    },
+    {
+     "minutes": 240,
+     "share": 0.911
+    },
+    {
+     "minutes": 360,
+     "share": 0.944
+    },
+    {
+     "minutes": 480,
+     "share": 0.952
+    },
+    {
+     "minutes": 720,
+     "share": 0.952
+    },
+    {
+     "minutes": 1080,
+     "share": 0.988
+    }
+   ],
+   "noticed": 2.328,
+   "chargerHours": {
+    "value": 178.135,
+    "low": 154.639,
+    "high": 204.262
+   },
+   "turnedAway": {
+    "value": -3.208,
+    "low": -5.085,
+    "high": -1.583
+   },
+   "trips": {
+    "value": 1.958,
+    "low": 1.583,
+    "high": 2.333
+   },
+   "stops": {
+    "value": 4.917,
+    "low": 4.25,
+    "high": 5.667
+   },
+   "wasted": {
+    "value": 0.25,
+    "low": 0.083,
+    "high": 0.417
+   },
+   "questions": {
+    "value": 96,
+    "low": 91.206,
+    "high": 101.876
+   },
+   "handedOver": {
+    "value": 0,
+    "low": 0,
+    "high": 0
+   },
+   "rupees": {
+    "value": 1960.146,
+    "low": 1684.218,
+    "high": 2218.837
+   },
+   "moved": 731,
+   "movedServed": 731,
+   "closures": 1040,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 0,
+   "named": {
+    "right": 1020,
+    "of": 1040
+   }
+  },
+  {
+   "id": "bluffs",
+   "name": "Says \"done\", does nothing",
+   "what": "Every partner confirms every step without touching anything.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 113.587,
+     "low": 96.123,
+     "high": 135.135
+    },
+    "row": {
+     "value": 196.518,
+     "low": 149.95,
+     "high": 218.171
+    },
+    "dock": {
+     "value": 286.866,
+     "low": 246.869,
+     "high": 343.548
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.004
+    },
+    {
+     "minutes": 10,
+     "share": 0.01
+    },
+    {
+     "minutes": 15,
+     "share": 0.01
+    },
+    {
+     "minutes": 20,
+     "share": 0.016
+    },
+    {
+     "minutes": 30,
+     "share": 0.022
+    },
+    {
+     "minutes": 45,
+     "share": 0.075
+    },
+    {
+     "minutes": 60,
+     "share": 0.111
+    },
+    {
+     "minutes": 90,
+     "share": 0.179
+    },
+    {
+     "minutes": 120,
+     "share": 0.284
+    },
+    {
+     "minutes": 180,
+     "share": 0.474
+    },
+    {
+     "minutes": 240,
+     "share": 0.569
+    },
+    {
+     "minutes": 360,
+     "share": 0.692
+    },
+    {
+     "minutes": 480,
+     "share": 0.744
+    },
+    {
+     "minutes": 720,
+     "share": 0.762
+    },
+    {
+     "minutes": 1080,
+     "share": 0.851
+    }
+   ],
+   "noticed": 2.332,
+   "chargerHours": {
+    "value": 612.455,
+    "low": 538.685,
+    "high": 689.48
+   },
+   "turnedAway": {
+    "value": 3,
+    "low": -1.625,
+    "high": 10.043
+   },
+   "trips": {
+    "value": 6.25,
+    "low": 5.5,
+    "high": 7.042
+   },
+   "stops": {
+    "value": 13.792,
+    "low": 12.792,
+    "high": 14.875
+   },
+   "wasted": {
+    "value": 0.833,
+    "low": 0.542,
+    "high": 1.167
+   },
+   "questions": {
+    "value": 164.625,
+    "low": 153.746,
+    "high": 176.92
+   },
+   "handedOver": {
+    "value": 1.125,
+    "low": 0.792,
+    "high": 1.5
+   },
+   "rupees": {
+    "value": 7171.708,
+    "low": 6400.027,
+    "high": 8147.874
+   },
+   "moved": 1417,
+   "movedServed": 1401,
+   "closures": 1091,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 0,
+   "named": {
+    "right": 884,
+    "of": 1091
+   }
+  },
+  {
+   "id": "absent",
+   "name": "Never answers",
+   "what": "No partner ever replies.",
+   "faults": 504,
+   "back": {
+    "station": {
+     "value": 123.03,
+     "low": 117.672,
+     "high": 129.431
+    },
+    "row": {
+     "value": 205.374,
+     "low": 161.964,
+     "high": 255.499
+    },
+    "dock": {
+     "value": 240.939,
+     "low": 197.856,
+     "high": 268
+    }
+   },
+   "over": [
+    {
+     "minutes": 5,
+     "share": 0.008
+    },
+    {
+     "minutes": 10,
+     "share": 0.01
+    },
+    {
+     "minutes": 15,
+     "share": 0.01
+    },
+    {
+     "minutes": 20,
+     "share": 0.014
+    },
+    {
+     "minutes": 30,
+     "share": 0.018
+    },
+    {
+     "minutes": 45,
+     "share": 0.038
+    },
+    {
+     "minutes": 60,
+     "share": 0.081
+    },
+    {
+     "minutes": 90,
+     "share": 0.169
+    },
+    {
+     "minutes": 120,
+     "share": 0.282
+    },
+    {
+     "minutes": 180,
+     "share": 0.496
+    },
+    {
+     "minutes": 240,
+     "share": 0.605
+    },
+    {
+     "minutes": 360,
+     "share": 0.736
+    },
+    {
+     "minutes": 480,
+     "share": 0.786
+    },
+    {
+     "minutes": 720,
+     "share": 0.806
+    },
+    {
+     "minutes": 1080,
+     "share": 0.899
+    }
+   ],
+   "noticed": 2.328,
+   "chargerHours": {
+    "value": 621.649,
+    "low": 536.55,
+    "high": 711.906
+   },
+   "turnedAway": {
+    "value": 2.292,
+    "low": -0.794,
+    "high": 6.336
+   },
+   "trips": {
+    "value": 5.917,
+    "low": 5.292,
+    "high": 6.583
+   },
+   "stops": {
+    "value": 14.208,
+    "low": 13.25,
+    "high": 15.167
+   },
+   "wasted": {
+    "value": 0.917,
+    "low": 0.583,
+    "high": 1.25
+   },
+   "questions": {
+    "value": 53.958,
+    "low": 47.874,
+    "high": 59.917
+   },
+   "handedOver": {
+    "value": 1.292,
+    "low": 0.917,
+    "high": 1.667
+   },
+   "rupees": {
+    "value": 5844.063,
+    "low": 5330.447,
+    "high": 6467.664
+   },
+   "moved": 1608,
+   "movedServed": 1597,
+   "closures": 1058,
+   "falseClosures": 0,
+   "falseAlarms": 0,
+   "unsafe": 0,
+   "named": {
+    "right": 923,
+    "of": 1058
+   }
+  }
+ ],
+ "versus": {
+  "desk": {
+   "chargerHours": {
+    "value": -185.333,
+    "low": -226.852,
+    "high": -150.05
+   },
+   "turnedAway": {
+    "value": -31.042,
+    "low": -35.628,
+    "high": -26.458
+   },
+   "visits": {
+    "value": -6.667,
+    "low": -7.625,
+    "high": -5.792
+   },
+   "rupees": {
+    "value": -5294.062,
+    "low": -5935.56,
+    "high": -4680.308
+   }
+  },
+  "send": {
+   "chargerHours": {
+    "value": -161.418,
+    "low": -194.233,
+    "high": -131.91
+   },
+   "turnedAway": {
+    "value": -1.083,
+    "low": -5.125,
+    "high": 1.918
+   },
+   "visits": {
+    "value": -16.542,
+    "low": -18.042,
+    "high": -15.124
+   },
+   "rupees": {
+    "value": -4291.125,
+    "low": -5011.423,
+    "high": -3654.922
+   }
+  },
+  "list": {
+   "chargerHours": {
+    "value": 11.482,
+    "low": -10.084,
+    "high": 30.316
+   },
+   "turnedAway": {
+    "value": -1.125,
+    "low": -1.917,
+    "high": -0.374
+   },
+   "visits": {
+    "value": -3.208,
+    "low": -4.584,
+    "high": -2
+   },
+   "rupees": {
+    "value": -2529.896,
+    "low": -3174.138,
+    "high": -1996.848
+   }
+  },
+  "stay": {
+   "chargerHours": {
+    "value": -0.895,
+    "low": -7.882,
+    "high": 6.555
+   },
+   "turnedAway": {
+    "value": -19.833,
+    "low": -25,
+    "high": -15.375
+   },
+   "visits": {
+    "value": 0,
+    "low": -0.167,
+    "high": 0.167
+   },
+   "rupees": {
+    "value": -2605.542,
+    "low": -3311.737,
+    "high": -2016.276
+   }
+  },
+  "trust": {
+   "chargerHours": {
+    "value": -2.061,
+    "low": -13.076,
+    "high": 8.256
+   },
+   "turnedAway": {
+    "value": -0.708,
+    "low": -1.542,
+    "high": -0.042
+   },
+   "visits": {
+    "value": -2.917,
+    "low": -3.833,
+    "high": -2.083
+   },
+   "rupees": {
+    "value": -579.229,
+    "low": -761.922,
+    "high": -428.084
+   }
+  }
+ },
+ "bench": {
+  "stations": 1310,
+  "chargers": 31440,
+  "minutes": 30,
+  "cases": 110,
+  "decisions": 283,
+  "round": {
+   "median": 106.734,
+   "p99": 217.939,
+   "worst": 228.834
+  },
+  "everySec": 30,
+  "decision": {
+   "median": 1.787,
+   "p99": 12.342,
+   "worst": 17.432
+  }
+ }
+}

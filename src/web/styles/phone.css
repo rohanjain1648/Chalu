@@ -1,0 +1,85 @@
+/* ── The partner's phone ─────────────────────────────────────────────────── */
+
+.partner-row { display: flex; gap: 0.5rem; }
+.partner-switch { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; }
+.partner-switch span { font-weight: 600; }
+.partner-switch select { flex: 1; min-width: 0; min-height: 2.25rem; padding: 0.2rem 0.5rem 0.1rem; border: 0; border-radius: 4px; background: var(--enamel); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+
+.phone {
+  flex: 1 1 24rem;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #e6eae4;
+  border: 7px solid var(--ink);
+  border-radius: 26px;
+}
+.phone > header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.55rem 0.8rem 0.5rem; background: var(--enamel); border-bottom: 1px solid var(--line); line-height: 1.15; }
+.phone > header strong { display: block; }
+.phone > header span { font-size: 0.875rem; color: var(--ink-2); }
+.languages { display: flex; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); font-size: 0.9375rem; }
+.languages button { padding: 0.3rem 0.55rem 0.15rem; border-radius: 4px; }
+.languages button[aria-pressed='true'] { background: var(--ink); color: var(--enamel); }
+
+.thread { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0.45rem; padding: 0.7rem 0.65rem; }
+.thread-empty { margin: auto; max-width: 15rem; text-align: center; color: var(--ink-2); }
+.bubble { max-width: 90%; padding: 0.5rem 0.7rem 0.3rem; background: var(--enamel); border-radius: 4px 14px 14px; line-height: 1.35; }
+.bubble[data-from='partner'] { align-self: flex-end; background: var(--ink); color: var(--enamel); border-radius: 14px 4px 14px 14px; }
+.bubble[data-tone='good'] { background: var(--go); color: var(--go-letters); }
+.bubble[data-tone='danger'] { background: var(--stop); color: #fff; }
+.in-english { font-size: 0.875rem; line-height: 1.3; opacity: 0.78; }
+.bubble .in-english { margin-top: 0.2rem; }
+.bubble-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem; font-size: 0.8125rem; line-height: 1; opacity: 0.8; }
+.bubble-foot button { padding: 0.25rem; }
+.bubble-foot .icon { width: 1.05rem; height: 1.05rem; display: block; }
+
+.answers { display: grid; gap: 0.4rem; padding: 0.55rem 0.65rem; background: var(--enamel); border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.answers > div { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.answers > div button { flex: 1 1 auto; display: grid; justify-items: center; padding: 0.4rem 0.7rem 0.25rem; border-radius: 6px; box-shadow: inset 0 0 0 1.500px var(--ink); font-weight: 600; line-height: 1.15; }
+.answers > div button:hover { background: var(--ink); color: var(--enamel); }
+.answers .in-english { font-weight: 400; }
+
+.typing { display: flex; gap: 0.35rem; padding: 0.5rem 0.6rem 0.65rem; background: var(--enamel); }
+.typing input { flex: 1; min-width: 0; padding: 0.4rem 0.7rem 0.25rem; border: 0; border-radius: 6px; background: #e6eae4; }
+.typing input::placeholder { color: #5e6b6f; }
+.typing button { padding: 0.4rem 0.6rem 0.25rem; border-radius: 6px; }
+.typing button[aria-pressed='true'] { background: var(--ink); color: var(--enamel); }
+.typing button .icon { display: block; width: 1.25rem; height: 1.25rem; margin-top: -0.1rem; }
+.typing button[type='submit'] { font-weight: 600; }
+
+.bubble[data-reading] { opacity: 0.72; }
+.reader { font-size: 0.875rem; line-height: 1.25; color: var(--ink-2); text-align: center; }
+
+/* ── On a real phone ─────────────────────────────────────────────────────── */
+
+.phone-page { position: fixed; inset: 0 0 auto; height: 100dvh; display: flex; flex-direction: column; background: var(--enamel); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.phone-page .phone { flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; }
+.phone-page .thread { overscroll-behavior: contain; padding-inline: 0.9rem; }
+.phone-page .thread-empty { max-width: 18rem; }
+.phone-page .answers { font-size: 1.0625rem; gap: 0.55rem; padding: 0.7rem 0.9rem; }
+.phone-page .answers > div { gap: 0.5rem; }
+.phone-page .answers > div button { min-height: 3.25rem; align-content: center; }
+.phone-page .answers .quiet { min-height: 2.25rem; }
+.phone-page .languages button { min-height: 2.5rem; padding-inline: 0.8rem; }
+.phone-page .typing { padding: 0.6rem 0.9rem 0.8rem; }
+.phone-page .typing input, .phone-page .typing button { min-height: 2.75rem; }
+.phone-page .typing button { min-width: 2.75rem; }
+.phone-lost { padding: 0.45rem 0.9rem 0.35rem; background: var(--ink); color: var(--enamel); text-align: center; }
+.phone-gone { justify-content: center; gap: 0.5rem; padding: 2rem; text-align: center; }
+.phone-gone h1 { font-size: 1.5rem; }
+.lost { font-weight: 600; }
+
+/* The code that opens it. */
+.invite { display: grid; gap: 0.5rem; width: 15rem; }
+.invite-code { width: 100%; aspect-ratio: 1; background: #fff; border-radius: 4px; }
+.invite a { overflow-wrap: anywhere; line-height: 1.25; }
+.invite p { font-size: 0.9375rem; line-height: 1.3; color: var(--ink-2); }
+
+/* ── The technician's job card ───────────────────────────────────────────── */
+
+.job { flex: 0 1 auto; min-height: 7rem; overflow-y: auto; padding: 0.7rem 0.85rem 0.6rem; background: var(--enamel); border-radius: 3px; box-shadow: 0 0 0 1px var(--line); font-size: 0.9375rem; }
+.job h3 { display: flex; align-items: center; gap: 0.4rem; }
+.job-when { font-weight: 600; }
+.job dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.1rem 0.7rem; margin-block: 0.3rem; line-height: 1.3; }
+.job dt { color: var(--ink-2); font-stretch: 85%; }

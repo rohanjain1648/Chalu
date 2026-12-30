@@ -1,0 +1,66 @@
+/* ── The whole city ──────────────────────────────────────────────────────── */
+
+.city { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; padding: 0 1.5rem 1.2rem; align-items: start; }
+.map { width: 100%; max-height: calc(100dvh - 4.75rem); overflow: hidden; }
+.app:has(.caption) .map { max-height: calc(100dvh - 9rem); }
+.map text { font-size: 14px; fill: var(--ink); }
+
+.river path { fill: none; stroke: #bac4c2; stroke-width: 44; stroke-linecap: butt; }
+.river text { fill: #5e6b6f; font-size: 15px; letter-spacing: 0.12em; }
+
+.cables path { fill: none; stroke: var(--dead); stroke-width: 2.4; transition: stroke 0.2s; }
+.cables path[data-live='true'][data-row='R'] { stroke: var(--R); }
+.cables path[data-live='true'][data-row='Y'] { stroke: var(--Y); }
+.cables path[data-live='true'][data-row='B'] { stroke: var(--B); }
+.cables[data-weak='true'] path { stroke-dasharray: 5 5; }
+
+.source, .place { cursor: pointer; }
+.source rect { fill: var(--ink); }
+.source text { text-anchor: middle; fill: var(--enamel); font-stretch: 85%; font-weight: 600; }
+.source[data-off='true'] rect { fill: #7c8985; }
+.source .source-words { fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 4; }
+.source:hover rect, .place:hover .place-sign { stroke: var(--ink); stroke-width: 2; }
+.source:focus-visible, .place:focus-visible { outline: none; }
+.source:focus-visible rect, .place:focus-visible .place-sign { stroke: var(--ink); stroke-width: 4; }
+
+.place-sign { fill: var(--ink-2); }
+.place-sign[data-state='running'], .place-sign[data-state='partly'] { fill: var(--go); }
+.place-sign[data-state='danger'] { fill: var(--stop); }
+.place-sign[data-state='unknown'] { fill: var(--enamel); }
+.place-half { fill: var(--ink-2); }
+.map .place-word { font: 400 19px var(--sign-face); text-anchor: middle; fill: var(--enamel); }
+.map .place-word[data-state='running'] { fill: var(--go-letters); }
+.map .place-word[data-state='unknown'] { fill: var(--ink); }
+.place-name, .place-more { paint-order: stroke; stroke: var(--panel); stroke-width: 4; stroke-linejoin: round; }
+.map .place-name { font-size: 15px; font-weight: 600; }
+.map .place-more { fill: var(--ink-2); font-stretch: 85%; }
+
+.on-the-road { fill: #5e6b6f; fill-rule: evenodd; transition: transform 0.4s linear; }
+.on-the-road[data-promised='true'] { fill: var(--go); }
+.technician { transition: transform 0.4s linear; }
+.technician circle { fill: var(--enamel); stroke: var(--ink); stroke-width: 1.5; }
+.technician[data-busy='true'] circle { fill: var(--ink); }
+.technician path { fill: var(--ink); }
+.technician[data-busy='true'] path { fill: var(--enamel); }
+.technician text { paint-order: stroke; stroke: var(--panel); stroke-width: 4; font-style: normal; }
+
+.city-words { display: grid; gap: 1.1rem; justify-items: start; max-width: 42rem; padding-top: 0.4rem; }
+.city h1 { font-size: 1.75rem; }
+.city h2 { font-size: 1.125rem; margin-bottom: 0.2rem; }
+.incident { padding-left: 0.9rem; border-left: 4px solid var(--ink); }
+
+.open-cases { width: 100%; border-collapse: collapse; line-height: 1.25; }
+.open-cases caption { padding-bottom: 0.2rem; font-size: 1.125rem; font-weight: 600; text-align: start; }
+.open-cases th { font-weight: 400; color: var(--ink-2); text-align: start; }
+.open-cases th, .open-cases td { padding: 0.35rem 1rem 0.25rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+
+.day { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 0.15rem 2.5rem; }
+.day div { display: flex; align-items: baseline; gap: 0.5rem; }
+.day dt { order: 2; color: var(--ink-2); }
+.day dd { min-width: 2.4rem; text-align: end; font-size: 1.25rem; font-weight: 600; }
+.fine-print { font-size: 0.9375rem; color: var(--ink-2); }
+
+@media (max-width: 1000px) {
+  .city { grid-template-columns: minmax(0, 1fr); padding-inline: 1rem; }
+  .map { max-height: 80dvh; }
+}
